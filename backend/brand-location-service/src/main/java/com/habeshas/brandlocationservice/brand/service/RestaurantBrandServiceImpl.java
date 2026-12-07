@@ -17,7 +17,7 @@ public class RestaurantBrandServiceImpl implements RestaurantBrandService {
     private final RestaurantBrandMapper brandMapper;
 
     public RestaurantBrandServiceImpl(RestaurantBrandRepository brandRepository,
-                                      RestaurantBrandMapper toResponse, RestaurantBrandMapper brandMapper)
+                                       RestaurantBrandMapper brandMapper)
     {
         this.brandRepository = brandRepository;
         this.brandMapper = brandMapper;

@@ -71,6 +71,11 @@ public class RestaurantBrandEntity {
         return brand;
     }
 
+    public static RestaurantBrandEntity create()
+    {
+        return new RestaurantBrandEntity();
+    }
+
     public UUID getId() {
         return id;
     }
