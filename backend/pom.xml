@@ -1,31 +1,91 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
     <modelVersion>4.0.0</modelVersion>
 
     <packaging>pom</packaging>
 
+    <!-- Spring Boot Parent -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.2</version>
+        <version>4.2.0</version>
         <relativePath/>
     </parent>
 
-    <modules>
-        <module>brand-location-service</module>
-    </modules>
-
+    <!-- Project Information -->
     <groupId>com.habeshas</groupId>
     <artifactId>restaurant-backend</artifactId>
     <version>1.0.0-SNAPSHOT</version>
 
+    <name>restaurant-backend</name>
+    <description>Restaurant Backend Microservices</description>
+
+    <!-- Modules -->
+    <modules>
+        <module>brand-location-service</module>
+    </modules>
+
+    <!-- Centralized Properties -->
     <properties>
-        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
         <logback.version>1.6.5</logback.version>
         <jackson-bom.version>3.1.8</jackson-bom.version>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Mockito agent configuration -->
+        <argLine></argLine>
     </properties>
+
+    <!-- Shared Dependencies -->
+    <dependencies>
+
+        <!-- Mockito available to all child modules -->
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <!-- Shared Build Configuration -->
+    <build>
+        <plugins>
+
+            <!-- Resolve dependency JAR paths -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.8.1</version>
+                <executions>
+                    <execution>
+                        <id>resolve-mockito-agent</id>
+                        <phase>initialize</phase>
+                        <goals>
+                            <goal>properties</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Maven Surefire: Mockito Java Agent -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+                <configuration>
+                    <argLine>
+                        @{argLine} -javaagent:${org.mockito:mockito-core:jar}
+                    </argLine>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
 
 </project>
