@@ -27,6 +27,7 @@ public class RestaurantLocationEntity {
     @JoinColumn(
             name = "brand_id",
             nullable = false,
+            updatable = false,
             foreignKey = @ForeignKey(name = "fk_restaurant_location_brand")
     )
     private RestaurantBrandEntity brand;

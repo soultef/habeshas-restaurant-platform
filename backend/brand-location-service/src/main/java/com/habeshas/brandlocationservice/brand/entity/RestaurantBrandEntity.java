@@ -39,8 +39,8 @@ public class RestaurantBrandEntity {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
-    @OneToMany(mappedBy = "brand", fetch = FetchType.LAZY)
-    private List<RestaurantLocationEntity> locations = new ArrayList<>();
+//    @OneToMany(mappedBy = "brand", fetch = FetchType.LAZY)
+//    private List<RestaurantLocationEntity> locations = new ArrayList<>();
 
     protected RestaurantBrandEntity() {
     }
@@ -71,10 +71,6 @@ public class RestaurantBrandEntity {
         return brand;
     }
 
-    public static RestaurantBrandEntity create()
-    {
-        return new RestaurantBrandEntity();
-    }
 
     public UUID getId() {
         return id;
@@ -111,4 +107,5 @@ public class RestaurantBrandEntity {
     public void setStatus(BrandStatus status) {
         this.status = status;
     }
+
 }

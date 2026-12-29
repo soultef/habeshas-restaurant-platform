@@ -9,7 +9,6 @@ import com.habeshas.brandlocationservice.brand.repository.RestaurantBrandReposit
 import com.habeshas.brandlocationservice.brand.service.RestaurantBrandServiceImpl;
 import com.habeshas.brandlocationservice.enums.BrandStatus;
 import com.habeshas.brandlocationservice.exception.BrandNotFoundException;
-
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
